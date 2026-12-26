@@ -1,3 +1,4 @@
+
 html {
     background-color: #080809;
     color: #ffffff;
@@ -60,7 +61,14 @@ hr {
     margin-right: auto;
     border: 0;
     height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+    background: linear-gradient(
+        to right,
+        transparent,
+        #76202f,
+        #b52b43,
+        #76202f,
+        transparent
+    );
 }
 
 #msgs::after {
@@ -68,15 +76,22 @@ hr {
     position: absolute;
     top: 100%;
     left: 50%;
-    width: 380px;
-    height: 380px;
+
+    width: min(92vw, 900px);
+    aspect-ratio: 1672 / 941;
+    height: auto;
+
     margin-top: 37px;
-    margin-left: -190px;
+    margin-left: 0;
+    transform: translateX(-50%);
+
     z-index: -1;
     pointer-events: none;
+
     background:
-        url("GoldHEN.svg") center no-repeat,
-        radial-gradient(circle closest-side,
+        url("GoldHEN.svg") center center / contain no-repeat,
+        radial-gradient(
+            circle closest-side,
             rgba(108, 23, 42, 1.000) 0%,
             rgba(108, 23, 42, 0.968) 10%,
             rgba(108, 23, 42, 0.876) 20%,
@@ -87,11 +102,21 @@ hr {
             rgba(108, 23, 42, 0.146) 70%,
             rgba(108, 23, 42, 0.062) 80%,
             rgba(108, 23, 42, 0.015) 90%,
-            rgba(108, 23, 42, 0.000) 100%);
+            rgba(108, 23, 42, 0.000) 100%
+        );
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain, 380px 380px;
 }
 
 @media (orientation: portrait) {
     body {
         background-size: 100% 100%, 100% 780px;
+    }
+
+    #msgs::after {
+        width: 96vw;
+        margin-top: 30px;
     }
 }
